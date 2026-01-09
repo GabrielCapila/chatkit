@@ -3,7 +3,14 @@ import { ColorScheme, StartScreenPrompt, ThemeOption } from "@openai/chatkit";
 export const WORKFLOW_ID =
   process.env.NEXT_PUBLIC_CHATKIT_WORKFLOW_ID?.trim() ?? "";
 
-export const CREATE_SESSION_ENDPOINT = "/api/create-session";
+// Endpoint usado pelo frontend para criar a sessão do ChatKit.
+// Usa um base path público opcional para suportar deploys em subdiretórios
+// (por exemplo, https://dominio.com/minhaapp/api/create-session).
+// Em desenvolvimento/local, basta não definir a env e ele continua como "/api/create-session".
+const PUBLIC_BASE_PATH =
+  process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
+
+export const CREATE_SESSION_ENDPOINT = `${PUBLIC_BASE_PATH}/api/create-session`;
 
 export const STARTER_PROMPTS: StartScreenPrompt[] = [
   {
