@@ -22,10 +22,10 @@ export default function App() {
   }, []);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-end bg-slate-100 dark:bg-slate-950">
+    <main className="min-h-screen bg-slate-100 dark:bg-slate-950 overflow-y-auto">
       <GameProvider>
-        <div className="mx-auto w-full max-w-5xl flex gap-8">
-          <div className="flex-1">
+        <div className="mx-auto w-full max-w-6xl flex flex-col lg:flex-row gap-8 items-start p-4 md:p-8 pb-32">
+          <div className="w-full lg:flex-1">
             <ChatKitPanel
               theme={scheme}
               onWidgetAction={handleWidgetAction}
@@ -33,7 +33,7 @@ export default function App() {
               onThemeRequest={setScheme}
             />
           </div>
-          <div style={{ minWidth: 350 }}>
+          <div className="w-full lg:w-[400px]">
             <DynamicPanel />
           </div>
         </div>
